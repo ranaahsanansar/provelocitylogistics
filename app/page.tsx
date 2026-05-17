@@ -1,65 +1,459 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Container } from "./_components/container";
+import { SectionHeading } from "./_components/section-heading";
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  ChartIcon,
+  ClockIcon,
+  HeadsetIcon,
+  RouteIcon,
+  ShieldIcon,
+  TruckIcon,
+} from "./_components/icons";
+import {
+  coveragePoints,
+  faqs,
+  heroBullets,
+  industries,
+  processSteps,
+  services,
+  stats,
+  testimonials,
+} from "./_data/site";
+
+const serviceIcons = [TruckIcon, ChartIcon, HeadsetIcon, RouteIcon, ShieldIcon, ClockIcon];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="pb-8">
+      <section className="relative overflow-hidden">
+        <Container className="pb-20 pt-16 sm:pb-28 sm:pt-20">
+          <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/20 bg-amber-300/10 px-4 py-2 text-sm font-medium text-amber-200">
+                <span className="h-2 w-2 rounded-full bg-amber-300" />
+                Dispatching Services USA for owner-operators and small fleets
+              </div>
+              <h1 className="mt-6 font-display text-5xl font-semibold tracking-tight text-balance text-slate-50 sm:text-6xl lg:text-7xl">
+                Freight dispatching built to keep your truck loaded and your week
+                profitable.
+              </h1>
+              <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
+                We handle load booking, broker communication, and rate
+                negotiation for trucking businesses that want a cleaner, more
+                responsive dispatch operation across the USA.
+              </p>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link
+                  href="/contact/"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-300 px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-200"
+                >
+                  Book a free dispatch review
+                  <ArrowRightIcon />
+                </Link>
+                <Link
+                  href="/services/"
+                  className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-slate-100 transition hover:bg-white/10"
+                >
+                  Explore services
+                </Link>
+              </div>
+
+              <ul className="mt-8 grid gap-3 text-sm text-slate-300 sm:grid-cols-3">
+                {heroBullets.map((bullet) => (
+                  <li
+                    key={bullet}
+                    className="flex items-center gap-2 rounded-2xl border border-white/8 bg-white/5 px-4 py-3"
+                  >
+                    <span className="grid h-8 w-8 place-items-center rounded-full bg-emerald-400/15 text-emerald-300">
+                      <CheckIcon className="h-4 w-4" />
+                    </span>
+                    {bullet}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="relative">
+              <div className="absolute -inset-8 rounded-full bg-sky-500/10 blur-3xl" />
+              <div className="glass-panel relative overflow-hidden rounded-[2rem] p-6 sm:p-8">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="font-display text-xl font-semibold text-slate-50">
+                      Operations Control Tower
+                    </p>
+                    <p className="mt-1 text-sm text-slate-400">
+                      Live-style dispatch snapshot for the day
+                    </p>
+                  </div>
+                  <span className="rounded-full border border-emerald-300/20 bg-emerald-300/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.25em] text-emerald-200">
+                    Active
+                  </span>
+                </div>
+
+                <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                  <div className="rounded-3xl border border-white/8 bg-slate-900/80 p-5">
+                    <p className="text-sm text-slate-400">Today&apos;s lane focus</p>
+                    <p className="mt-2 font-display text-2xl font-semibold text-slate-50">
+                      Southeast to Midwest
+                    </p>
+                    <div className="mt-4 flex items-end gap-3">
+                      <div className="h-24 w-2 rounded-full bg-slate-800" />
+                      <div className="h-16 w-2 rounded-full bg-sky-400" />
+                      <div className="h-28 w-2 rounded-full bg-amber-300" />
+                      <div className="h-20 w-2 rounded-full bg-emerald-400" />
+                      <div className="h-12 w-2 rounded-full bg-slate-700" />
+                    </div>
+                  </div>
+
+                  <div className="rounded-3xl border border-white/8 bg-slate-900/80 p-5">
+                    <p className="text-sm text-slate-400">Recent support actions</p>
+                    <ul className="mt-3 grid gap-3 text-sm text-slate-200">
+                      <li className="flex items-start gap-3">
+                        <span className="mt-1 h-2 w-2 rounded-full bg-amber-300" />
+                        Broker rate confirmed and pickup scheduled.
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <span className="mt-1 h-2 w-2 rounded-full bg-sky-400" />
+                        Deadhead plan adjusted for better margin.
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <span className="mt-1 h-2 w-2 rounded-full bg-emerald-400" />
+                        Driver updated before arrival at shipper.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                  <div className="rounded-3xl border border-white/8 bg-white/5 p-5">
+                    <p className="text-sm text-slate-400">Average response</p>
+                    <p className="mt-2 font-display text-3xl font-semibold text-slate-50">
+                      10 min
+                    </p>
+                  </div>
+                  <div className="rounded-3xl border border-white/8 bg-white/5 p-5">
+                    <p className="text-sm text-slate-400">Coverage</p>
+                    <p className="mt-2 font-display text-3xl font-semibold text-slate-50">
+                      48 states
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {stats.map((stat) => (
+              <div
+                key={stat.label}
+                className="glass-panel rounded-3xl p-5"
+              >
+                <p className="font-display text-3xl font-semibold text-slate-50">
+                  {stat.value}
+                </p>
+                <p className="mt-2 text-sm leading-6 text-slate-300">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-8 sm:py-10">
+        <Container>
+          <div className="rounded-[2rem] border border-white/8 bg-white/5 px-6 py-6 sm:px-8">
+            <p className="text-center text-xs uppercase tracking-[0.35em] text-slate-400">
+              Built for common USA trucking equipment and operations
+            </p>
+            <div className="mt-5 grid grid-cols-2 gap-3 text-sm text-slate-200 sm:grid-cols-4">
+              {industries.map((item) => (
+                <div
+                  key={item}
+                  className="rounded-2xl border border-white/8 bg-slate-900/60 px-4 py-3 text-center"
+                >
+                  {item}
+                </div>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section id="services" className="py-20 sm:py-28">
+        <Container>
+          <SectionHeading
+            eyebrow="Services"
+            title="A dispatch setup that feels like an in-house operations team."
+            description="We focus on the work that actually moves revenue: finding freight, qualifying brokers, negotiating rates, and keeping communication tight from booking to delivery."
+          />
+
+          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {services.map((service, index) => {
+              const Icon = serviceIcons[index];
+
+              return (
+                <article
+                  key={service.title}
+                  className="glass-panel group rounded-[1.75rem] p-6 transition duration-300 hover:-translate-y-1 hover:border-amber-300/20"
+                >
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-300/10 text-amber-300">
+                    <Icon />
+                  </div>
+                  <h3 className="mt-5 font-display text-xl font-semibold text-slate-50">
+                    {service.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-300">
+                    {service.description}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-20 sm:py-28">
+        <Container>
+          <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+            <div>
+              <SectionHeading
+                eyebrow="Why us"
+                title="Simple, responsive dispatch support with business-minded decision making."
+                description="Every step is designed to reduce empty miles, protect margin, and give the driver a smoother week. No clutter, no corporate nonsense, just operations that work."
+              />
+
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                {coveragePoints.map((point) => (
+                  <div
+                    key={point}
+                    className="rounded-3xl border border-white/8 bg-white/5 px-5 py-4"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="grid h-9 w-9 place-items-center rounded-full bg-emerald-400/10 text-emerald-300">
+                        <CheckIcon className="h-4 w-4" />
+                      </span>
+                      <p className="text-sm font-medium text-slate-100">{point}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid gap-4">
+              <div className="glass-panel rounded-[1.75rem] p-6">
+                <div className="flex items-center gap-3">
+                  <div className="grid h-11 w-11 place-items-center rounded-2xl bg-sky-400/10 text-sky-300">
+                    <RouteIcon />
+                  </div>
+                  <div>
+                    <p className="font-display text-lg font-semibold text-slate-50">
+                      Lane strategy
+                    </p>
+                    <p className="text-sm text-slate-400">
+                      Targeting freight that fits the truck, not the other way around.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="glass-panel rounded-[1.75rem] p-6">
+                <div className="flex items-center gap-3">
+                  <div className="grid h-11 w-11 place-items-center rounded-2xl bg-amber-300/10 text-amber-300">
+                    <ShieldIcon />
+                  </div>
+                  <div>
+                    <p className="font-display text-lg font-semibold text-slate-50">
+                      Broker screening
+                    </p>
+                    <p className="text-sm text-slate-400">
+                      Better communication, cleaner paperwork, and fewer surprises.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="glass-panel rounded-[1.75rem] p-6">
+                <div className="flex items-center gap-3">
+                  <div className="grid h-11 w-11 place-items-center rounded-2xl bg-emerald-400/10 text-emerald-300">
+                    <HeadsetIcon />
+                  </div>
+                  <div>
+                    <p className="font-display text-lg font-semibold text-slate-50">
+                      Driver-first support
+                    </p>
+                    <p className="text-sm text-slate-400">
+                      Fast answers when a pickup issue or rate question comes up.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-20 sm:py-28">
+        <Container>
+          <SectionHeading
+            eyebrow="Process"
+            title="A clear workflow from first review to booked freight."
+            description="You should always know where the load is, what the broker said, and what happens next. We keep the operations loop short and predictable."
+            center
+          />
+
+          <div className="mt-12 grid gap-5 lg:grid-cols-4">
+            {processSteps.map((item) => (
+              <article
+                key={item.step}
+                className="glass-panel rounded-[1.75rem] p-6"
+              >
+                <p className="font-mono text-xs uppercase tracking-[0.32em] text-amber-300">
+                  {item.step}
+                </p>
+                <h3 className="mt-4 font-display text-xl font-semibold text-slate-50">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-slate-300">
+                  {item.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-16 sm:py-20 lg:py-28">
+        <Container>
+          <div className="grid gap-8 xl:grid-cols-[1fr_0.95fr] xl:items-start">
+            <div>
+              <SectionHeading
+                eyebrow="Testimonials"
+                title="Trusted by operators who want more control and less downtime."
+                description="The right dispatch partner should feel calm, organized, and quick to act. That’s the standard we designed this service around."
+              />
+
+              <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-5">
+                {testimonials.map((item) => (
+                  <blockquote
+                    key={item.name}
+                    className="glass-panel rounded-[1.5rem] p-5 sm:rounded-[1.75rem] sm:p-6"
+                  >
+                    <p className="text-sm leading-7 text-slate-200 sm:text-base sm:leading-8">
+                      “{item.quote}”
+                    </p>
+                    <footer className="mt-4 sm:mt-5">
+                      <p className="font-semibold text-slate-50">{item.name}</p>
+                      <p className="text-sm text-slate-400">{item.role}</p>
+                    </footer>
+                  </blockquote>
+                ))}
+              </div>
+            </div>
+
+            <div className="glass-panel rounded-[1.5rem] p-5 sm:rounded-[2rem] sm:p-7">
+              <p className="font-display text-2xl font-semibold text-slate-50 sm:text-3xl">
+                Freight support that feels precise.
+              </p>
+              <p className="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
+                If you want a dispatch desk that is built for speed, structure,
+                and responsive communication, we’re ready to help.
+              </p>
+              <div className="mt-6 grid gap-3 sm:mt-8 sm:gap-4">
+                <div className="rounded-3xl border border-white/8 bg-slate-900/80 p-4 sm:p-5">
+                  <p className="text-sm text-slate-400">Phone</p>
+                  <a
+                    href="tel:+18885550198"
+                    className="mt-2 block break-words font-display text-lg font-semibold text-slate-50 sm:text-xl"
+                  >
+                    +1 (917) 818-3939
+                  </a>
+                </div>
+                <div className="rounded-3xl border border-white/8 bg-slate-900/80 p-4 sm:p-5">
+                  <p className="text-sm text-slate-400">Email</p>
+                  <a
+                    href="mailto:provelocitylogistics@gmail.com"
+                    className="mt-2 block break-words font-display text-lg font-semibold text-slate-50 sm:text-xl"
+                  >
+                    provelocitylogistics@gmail.com
+                  </a>
+                </div>
+                <Link
+                  href="/contact/"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-amber-300 px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-200 sm:w-auto"
+                >
+                  Start the conversation
+                  <ArrowRightIcon />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-20 sm:py-28">
+        <Container>
+          <SectionHeading
+            eyebrow="FAQ"
+            title="Straight answers for carriers exploring dispatch support."
+            description="A clear service page should answer the practical questions before a call ever happens."
+          />
+
+          <div className="mt-10 grid gap-4 lg:grid-cols-2">
+            {faqs.map((item) => (
+              <div
+                key={item.question}
+                className="glass-panel rounded-[1.5rem] p-6"
+              >
+                <h3 className="font-display text-lg font-semibold text-slate-50">
+                  {item.question}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-slate-300">
+                  {item.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-20 sm:py-28">
+        <Container>
+          <div className="glass-panel rounded-[2rem] px-6 py-10 sm:px-10 sm:py-12">
+            <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.32em] text-amber-300">
+                  Ready to move freight
+                </p>
+                <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl">
+                  Let’s turn your truck into a cleaner, more consistent operation.
+                </h2>
+                <p className="mt-4 max-w-2xl text-base leading-7 text-slate-300">
+                  Request a dispatch review and we’ll walk through your equipment,
+                  lanes, and goals so the support plan makes sense from day one.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+                <Link
+                  href="/contact/"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-300 px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-200"
+                >
+                  Get a free review
+                  <ArrowRightIcon />
+                </Link>
+                <a
+                  href="tel:+18885550198"
+                  className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-slate-100 transition hover:bg-white/10"
+                >
+                  Call +1 (917) 818-3939
+                </a>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
     </div>
   );
 }

@@ -1,0 +1,159 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Container } from "../_components/container";
+import { SectionHeading } from "../_components/section-heading";
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  HeadsetIcon,
+  ShieldIcon,
+} from "../_components/icons";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Get in touch with Provelocity Logistics to discuss dispatch support for your truck or fleet.",
+};
+
+const contactCards = [
+  {
+    title: "Phone",
+    value: "+1 (551) 246-0317",
+    href: "tel:+15512460317",
+    icon: HeadsetIcon,
+  },
+  {
+    title: "WhatsApp",
+    value: "Chat on WhatsApp",
+    href: "https://wa.me/15512460317",
+    icon: ShieldIcon,
+  },
+  {
+    title: "Email",
+    value: "provelocitylogistics@gmail.com",
+    href: "mailto:provelocitylogistics@gmail.com",
+    icon: ShieldIcon,
+  },
+  {
+    title: "Coverage",
+    value: "USA nationwide",
+    href: "/services/",
+    icon: CheckIcon,
+  },
+];
+
+export default function ContactPage() {
+  return (
+    <div className="py-16 sm:py-20">
+      <Container>
+        <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr]">
+          <div>
+            <SectionHeading
+              eyebrow="Contact"
+              title="Start with a dispatch review and we’ll map the right support for your operation."
+              description="Share your equipment type, lanes, and goals. We’ll keep the process straightforward and help you understand whether the fit makes sense."
+            />
+
+            <div className="mt-8 grid gap-4">
+              {contactCards.map((card) => {
+                const Icon = card.icon;
+                const cardContent = (
+                  <div className="flex items-center gap-4">
+                    <div className="grid h-12 w-12 place-items-center rounded-2xl bg-amber-300/10 text-amber-300">
+                      <Icon />
+                    </div>
+                    <div className="flex-1">
+                      <p className="text-sm text-slate-400">{card.title}</p>
+                      <p className="mt-1 font-display text-lg font-semibold text-slate-50">
+                        {card.value}
+                      </p>
+                    </div>
+                    <ArrowRightIcon className="h-5 w-5 text-slate-400 transition group-hover:text-amber-300" />
+                  </div>
+                );
+
+                return (
+                  <div
+                    key={card.title}
+                    className="glass-panel group rounded-[1.75rem] p-6 transition hover:-translate-y-0.5 hover:border-amber-300/20"
+                  >
+                    {card.href.startsWith("/") ? (
+                      <Link href={card.href} className="block">
+                        {cardContent}
+                      </Link>
+                    ) : card.href.startsWith("http") ? (
+                      <a href={card.href} target="_blank" rel="noreferrer" className="block">
+                        {cardContent}
+                      </a>
+                    ) : (
+                      <a href={card.href} className="block">
+                        {cardContent}
+                      </a>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="glass-panel rounded-[2rem] p-7">
+            <p className="font-display text-2xl font-semibold text-slate-50">
+              What to include when you reach out
+            </p>
+            <ul className="mt-6 grid gap-4 text-sm text-slate-300">
+              <li className="flex gap-3">
+                <CheckIcon className="mt-0.5 h-5 w-5 text-emerald-300" />
+                Equipment type and trailer style
+              </li>
+              <li className="flex gap-3">
+                <CheckIcon className="mt-0.5 h-5 w-5 text-emerald-300" />
+                Home base and preferred lanes
+              </li>
+              <li className="flex gap-3">
+                <CheckIcon className="mt-0.5 h-5 w-5 text-emerald-300" />
+                Current authority status
+              </li>
+              <li className="flex gap-3">
+                <CheckIcon className="mt-0.5 h-5 w-5 text-emerald-300" />
+                The weekly revenue goals you want to hit
+              </li>
+            </ul>
+
+            <div className="mt-8 rounded-3xl border border-white/8 bg-slate-900/80 p-5">
+              <p className="text-sm text-slate-400">Response style</p>
+              <p className="mt-2 text-sm leading-7 text-slate-200">
+                We keep communication direct and operational. No pressure, no
+                fluff, just a clear discussion about how the dispatch workflow
+                would look for your truck or fleet.
+              </p>
+            </div>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a
+                href="mailto:provelocitylogistics@gmail.com"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-300 px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-200"
+              >
+                Email dispatch
+                <ArrowRightIcon />
+              </a>
+              <a
+                href="https://wa.me/15512460317"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-slate-100 transition hover:bg-white/10"
+              >
+                Open WhatsApp
+              </a>
+              <a
+                href="tel:+15512460317"
+                className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-slate-100 transition hover:bg-white/10"
+              >
+                Call now
+              </a>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </div>
+  );
+}

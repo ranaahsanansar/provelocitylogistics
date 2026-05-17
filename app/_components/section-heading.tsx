@@ -13,7 +13,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div className={center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
-      <p className="font-mono text-[0.7rem] uppercase tracking-[0.28em] text-amber-300/90 sm:text-xs sm:tracking-[0.32em]">
+      <p className="font-mono text-[0.7rem] uppercase tracking-[0.28em] text-red-300/90 sm:text-xs sm:tracking-[0.32em]">
         {eyebrow}
       </p>
       <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl lg:text-4xl">

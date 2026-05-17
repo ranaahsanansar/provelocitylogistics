@@ -18,13 +18,13 @@ export function SiteFooter() {
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
                 href="/contact/"
-                className="inline-flex w-full items-center justify-center rounded-full bg-amber-300 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-amber-200 sm:w-auto"
+                className="inline-flex w-full items-center justify-center rounded-full bg-red-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-400 sm:w-auto"
               >
                 Start a dispatch review
               </Link>
               <a
                 href="mailto:provelocitylogistics@gmail.com"
-                className="inline-flex w-full items-center justify-center rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:bg-white/10 sm:w-auto"
+                className="inline-flex w-full items-center justify-center rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-red-300/30 hover:bg-white/10 sm:w-auto"
               >
                 provelocitylogistics@gmail.com
               </a>
@@ -38,7 +38,7 @@ export function SiteFooter() {
             <ul className="mt-4 grid gap-3 text-sm text-slate-300">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="transition hover:text-amber-300">
+                  <Link href={link.href} className="transition hover:text-red-300">
                     {link.label}
                   </Link>
                 </li>

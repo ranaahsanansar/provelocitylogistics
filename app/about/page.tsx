@@ -32,7 +32,7 @@ export default function AboutPage() {
               {values.map((value) => (
                 <div key={value} className="glass-panel rounded-[1.5rem] p-4 sm:rounded-3xl sm:p-5">
                   <div className="flex items-center gap-3">
-                    <span className="grid h-9 w-9 place-items-center rounded-full bg-emerald-400/10 text-emerald-300">
+                    <span className="grid h-9 w-9 place-items-center rounded-full bg-red-300/10 text-red-300">
                       <CheckIcon className="h-4 w-4" />
                     </span>
                     <p className="text-sm font-medium text-slate-100">{value}</p>
@@ -63,7 +63,7 @@ export default function AboutPage() {
             <div className="mt-6">
               <Link
                 href="/contact/"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-amber-300 px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-200 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-red-500 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-red-400 sm:w-auto"
               >
                 Talk to us
                 <ArrowRightIcon />

@@ -28,7 +28,7 @@ export function SiteHeader() {
             href="/"
             className="group inline-flex min-w-0 items-center gap-2.5 transition-transform duration-300 hover:-translate-y-0.5 sm:gap-3"
           >
-            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-lg shadow-amber-500/10 sm:h-12 sm:w-12">
+            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-lg shadow-red-500/10 sm:h-12 sm:w-12">
               <Image
                 src="/logo.png"
                 alt="Provelocity Logistics logo"
@@ -55,7 +55,7 @@ export function SiteHeader() {
                 href={link.href}
                 className={`text-sm font-medium transition-colors ${
                   isActivePath(pathname, link.href)
-                    ? "text-amber-300"
+                    ? "text-red-300"
                     : "text-slate-300 hover:text-slate-50"
                 }`}
               >
@@ -67,14 +67,14 @@ export function SiteHeader() {
           <div className="hidden items-center gap-3 lg:flex">
             <Link
               href="/contact/"
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-slate-100 transition hover:border-amber-300/40 hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-slate-100 transition hover:border-red-300/40 hover:bg-white/10"
             >
               Free dispatch review
               <ArrowRightIcon className="h-4 w-4" />
             </Link>
             <a
               href="tel:+15512460317"
-              className="inline-flex items-center rounded-full bg-amber-300 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-amber-200"
+              className="inline-flex items-center rounded-full bg-red-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-400"
             >
               Call now
             </a>
@@ -118,7 +118,7 @@ export function SiteHeader() {
                   onClick={() => setOpen(false)}
                   className={`rounded-2xl px-4 py-3 text-sm font-medium transition ${
                     isActivePath(pathname, link.href)
-                      ? "bg-amber-300/10 text-amber-300"
+                    ? "bg-red-300/10 text-red-300"
                       : "text-slate-200 hover:bg-white/5"
                   }`}
                 >
@@ -135,11 +135,11 @@ export function SiteHeader() {
                   <ArrowRightIcon className="h-4 w-4" />
                 </Link>
                 <a
-                  href="tel:+15512460317"
+                  href="tel:+19178183939"
                   onClick={() => setOpen(false)}
-                  className="inline-flex w-full items-center justify-center rounded-full bg-amber-300 px-4 py-3 text-sm font-semibold text-slate-950"
+                  className="inline-flex w-full items-center justify-center rounded-full bg-red-500 px-4 py-3 text-sm font-semibold text-white"
                 >
-                  Call +1 (551) 246-0317
+                  Call +1(917)818-3939
                 </a>
               </div>
             </nav>

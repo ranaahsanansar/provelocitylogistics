@@ -37,7 +37,7 @@ export default function ServicesPage() {
                 {service.title}
               </h2>
               <p className="mt-3 text-sm leading-7 text-slate-300">{service.description}</p>
-              <div className="mt-5 flex items-center gap-2 text-sm font-medium text-emerald-300">
+              <div className="mt-5 flex items-center gap-2 text-sm font-medium text-red-300">
                 <CheckIcon className="h-4 w-4" />
                 Included in the standard dispatch workflow
               </div>
@@ -54,19 +54,19 @@ export default function ServicesPage() {
             />
             <ul className="mt-6 grid gap-4 text-sm text-slate-300 sm:mt-8">
               <li className="flex gap-3">
-                <CheckIcon className="mt-0.5 h-5 w-5 text-emerald-300" />
+                <CheckIcon className="mt-0.5 h-5 w-5 text-red-300" />
                 Freight booking across practical USA lanes
               </li>
               <li className="flex gap-3">
-                <CheckIcon className="mt-0.5 h-5 w-5 text-emerald-300" />
+                <CheckIcon className="mt-0.5 h-5 w-5 text-red-300" />
                 Broker communication and pickup coordination
               </li>
               <li className="flex gap-3">
-                <CheckIcon className="mt-0.5 h-5 w-5 text-emerald-300" />
+                <CheckIcon className="mt-0.5 h-5 w-5 text-red-300" />
                 Negotiation support for stronger rate outcomes
               </li>
               <li className="flex gap-3">
-                <CheckIcon className="mt-0.5 h-5 w-5 text-emerald-300" />
+                <CheckIcon className="mt-0.5 h-5 w-5 text-red-300" />
                 Clean follow-through from booking to delivery
               </li>
             </ul>
@@ -83,14 +83,14 @@ export default function ServicesPage() {
             <div className="mt-8 flex flex-col gap-3">
               <Link
                 href="/contact/"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-amber-300 px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-200 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-red-500 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-red-400 sm:w-auto"
               >
                 Request a dispatch review
                 <ArrowRightIcon />
               </Link>
               <Link
                 href="/about/"
-                className="inline-flex w-full items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-slate-100 transition hover:bg-white/10 sm:w-auto"
+                className="inline-flex w-full items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-slate-100 transition hover:border-red-300/30 hover:bg-white/10 sm:w-auto"
               >
                 Learn about our approach
               </Link>

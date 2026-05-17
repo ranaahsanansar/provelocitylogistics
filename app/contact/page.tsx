@@ -44,38 +44,39 @@ const contactCards = [
 
 export default function ContactPage() {
   return (
-    <div className="py-16 sm:py-20">
+    <div className="py-14 sm:py-16 lg:py-20">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10">
           <div>
             <SectionHeading
               eyebrow="Contact"
-              title="Start with a dispatch review and we’ll map the right support for your operation."
-              description="Share your equipment type, lanes, and goals. We’ll keep the process straightforward and help you understand whether the fit makes sense."
+              title="Start with a dispatch review and we'll map the right support for your operation."
+              description="Share your equipment type, lanes, and goals. We'll keep the process straightforward and help you understand whether the fit makes sense."
             />
 
             <div className="mt-8 grid gap-4">
               {contactCards.map((card) => {
                 const Icon = card.icon;
+
                 const cardContent = (
-                  <div className="flex items-center gap-4">
-                    <div className="grid h-12 w-12 place-items-center rounded-2xl bg-amber-300/10 text-amber-300">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+                    <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-amber-300/10 text-amber-300">
                       <Icon />
                     </div>
-                    <div className="flex-1">
+                    <div className="min-w-0 flex-1">
                       <p className="text-sm text-slate-400">{card.title}</p>
-                      <p className="mt-1 font-display text-lg font-semibold text-slate-50">
+                      <p className="mt-1 break-words font-display text-base font-semibold text-slate-50 sm:text-lg">
                         {card.value}
                       </p>
                     </div>
-                    <ArrowRightIcon className="h-5 w-5 text-slate-400 transition group-hover:text-amber-300" />
+                    <ArrowRightIcon className="h-5 w-5 self-start text-slate-400 transition group-hover:text-amber-300 sm:self-center" />
                   </div>
                 );
 
                 return (
                   <div
                     key={card.title}
-                    className="glass-panel group rounded-[1.75rem] p-6 transition hover:-translate-y-0.5 hover:border-amber-300/20"
+                    className="glass-panel group rounded-[1.5rem] p-5 transition hover:-translate-y-0.5 hover:border-amber-300/20 sm:rounded-[1.75rem] sm:p-6"
                   >
                     {card.href.startsWith("/") ? (
                       <Link href={card.href} className="block">
@@ -96,30 +97,30 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="glass-panel rounded-[2rem] p-7">
-            <p className="font-display text-2xl font-semibold text-slate-50">
+          <div className="glass-panel rounded-[1.5rem] p-5 sm:rounded-[2rem] sm:p-7">
+            <p className="font-display text-xl font-semibold text-slate-50 sm:text-2xl">
               What to include when you reach out
             </p>
-            <ul className="mt-6 grid gap-4 text-sm text-slate-300">
+            <ul className="mt-5 grid gap-4 text-sm text-slate-300 sm:mt-6">
               <li className="flex gap-3">
-                <CheckIcon className="mt-0.5 h-5 w-5 text-emerald-300" />
+                <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" />
                 Equipment type and trailer style
               </li>
               <li className="flex gap-3">
-                <CheckIcon className="mt-0.5 h-5 w-5 text-emerald-300" />
+                <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" />
                 Home base and preferred lanes
               </li>
               <li className="flex gap-3">
-                <CheckIcon className="mt-0.5 h-5 w-5 text-emerald-300" />
+                <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" />
                 Current authority status
               </li>
               <li className="flex gap-3">
-                <CheckIcon className="mt-0.5 h-5 w-5 text-emerald-300" />
+                <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" />
                 The weekly revenue goals you want to hit
               </li>
             </ul>
 
-            <div className="mt-8 rounded-3xl border border-white/8 bg-slate-900/80 p-5">
+            <div className="mt-6 rounded-3xl border border-white/8 bg-slate-900/80 p-4 sm:mt-8 sm:p-5">
               <p className="text-sm text-slate-400">Response style</p>
               <p className="mt-2 text-sm leading-7 text-slate-200">
                 We keep communication direct and operational. No pressure, no
@@ -131,7 +132,7 @@ export default function ContactPage() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
                 href="mailto:provelocitylogistics@gmail.com"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-300 px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-200"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-amber-300 px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-200 sm:w-auto"
               >
                 Email dispatch
                 <ArrowRightIcon />
@@ -140,13 +141,13 @@ export default function ContactPage() {
                 href="https://wa.me/15512460317"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-slate-100 transition hover:bg-white/10"
+                className="inline-flex w-full items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-slate-100 transition hover:bg-white/10 sm:w-auto"
               >
                 Open WhatsApp
               </a>
               <a
                 href="tel:+15512460317"
-                className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-slate-100 transition hover:bg-white/10"
+                className="inline-flex w-full items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-slate-100 transition hover:bg-white/10 sm:w-auto"
               >
                 Call now
               </a>

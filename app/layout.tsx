@@ -41,8 +41,8 @@ export default function RootLayout({
       lang="en"
       className={`${manrope.variable} ${spaceGrotesk.variable} ${plexMono.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-slate-950 text-slate-100 font-sans">
-        <div className="relative isolate flex min-h-screen flex-col overflow-hidden">
+      <body className="min-h-screen overflow-x-hidden bg-slate-950 font-sans text-slate-100">
+        <div className="relative isolate flex min-h-screen flex-col overflow-x-hidden">
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <SiteFooter />

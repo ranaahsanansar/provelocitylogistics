@@ -19,9 +19,9 @@ const values = [
 
 export default function AboutPage() {
   return (
-    <div className="py-16 sm:py-20">
+    <div className="py-14 sm:py-16 lg:py-20">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+        <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-10">
           <div>
             <SectionHeading
               eyebrow="About"
@@ -30,7 +30,7 @@ export default function AboutPage() {
             />
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {values.map((value) => (
-                <div key={value} className="glass-panel rounded-3xl p-5">
+                <div key={value} className="glass-panel rounded-[1.5rem] p-4 sm:rounded-3xl sm:p-5">
                   <div className="flex items-center gap-3">
                     <span className="grid h-9 w-9 place-items-center rounded-full bg-emerald-400/10 text-emerald-300">
                       <CheckIcon className="h-4 w-4" />
@@ -42,8 +42,8 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="glass-panel rounded-[2rem] p-7">
-            <p className="font-display text-2xl font-semibold text-slate-50">
+          <div className="glass-panel rounded-[1.5rem] p-5 sm:rounded-[2rem] sm:p-7">
+            <p className="font-display text-xl font-semibold text-slate-50 sm:text-2xl">
               A dispatch desk designed like a service business, not a distraction.
             </p>
             <p className="mt-4 text-sm leading-7 text-slate-300">
@@ -52,7 +52,7 @@ export default function AboutPage() {
               delivery. That approach is what makes the experience feel premium
               instead of noisy.
             </p>
-            <div className="mt-8 rounded-3xl border border-white/8 bg-slate-900/80 p-5">
+            <div className="mt-6 rounded-3xl border border-white/8 bg-slate-900/80 p-4 sm:mt-8 sm:p-5">
               <p className="text-sm text-slate-400">Our mission</p>
               <p className="mt-2 text-base leading-7 text-slate-200">
                 Help owner-operators and small fleets keep trucks moving with
@@ -63,7 +63,7 @@ export default function AboutPage() {
             <div className="mt-6">
               <Link
                 href="/contact/"
-                className="inline-flex items-center gap-2 rounded-full bg-amber-300 px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-200"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-amber-300 px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-200 sm:w-auto"
               >
                 Talk to us
                 <ArrowRightIcon />

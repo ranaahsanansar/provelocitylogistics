@@ -26,9 +26,9 @@ export function SiteHeader() {
         <div className="flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="group inline-flex items-center gap-3 transition-transform duration-300 hover:-translate-y-0.5"
+            className="group inline-flex min-w-0 items-center gap-2.5 transition-transform duration-300 hover:-translate-y-0.5 sm:gap-3"
           >
-            <div className="relative h-11 w-11 overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-lg shadow-amber-500/10 sm:h-12 sm:w-12">
+            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-lg shadow-amber-500/10 sm:h-12 sm:w-12">
               <Image
                 src="/logo.png"
                 alt="Provelocity Logistics logo"
@@ -38,11 +38,11 @@ export function SiteHeader() {
                 className="object-contain p-1"
               />
             </div>
-            <div>
-              <p className="font-display text-lg font-semibold tracking-tight text-slate-50">
+            <div className="min-w-0">
+              <p className="font-display text-base font-semibold tracking-tight text-slate-50 sm:text-lg">
                 Provelocity Logistics
               </p>
-              <p className="text-xs uppercase tracking-[0.3em] text-slate-400">
+              <p className="text-[0.65rem] uppercase tracking-[0.22em] text-slate-400 sm:text-xs sm:tracking-[0.3em]">
                 Dispatching Services USA
               </p>
             </div>
@@ -73,7 +73,7 @@ export function SiteHeader() {
               <ArrowRightIcon className="h-4 w-4" />
             </Link>
             <a
-              href="tel:+18885550198"
+              href="tel:+15512460317"
               className="inline-flex items-center rounded-full bg-amber-300 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-amber-200"
             >
               Call now
@@ -129,17 +129,17 @@ export function SiteHeader() {
                 <Link
                   href="/contact/"
                   onClick={() => setOpen(false)}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-slate-100"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-slate-100"
                 >
                   Free dispatch review
                   <ArrowRightIcon className="h-4 w-4" />
                 </Link>
                 <a
-                  href="tel:+18885550198"
+                  href="tel:+15512460317"
                   onClick={() => setOpen(false)}
-                  className="inline-flex items-center justify-center rounded-full bg-amber-300 px-4 py-3 text-sm font-semibold text-slate-950"
+                  className="inline-flex w-full items-center justify-center rounded-full bg-amber-300 px-4 py-3 text-sm font-semibold text-slate-950"
                 >
-                  Call +1 (917) 818-3939
+                  Call +1 (551) 246-0317
                 </a>
               </div>
             </nav>
